@@ -1,6 +1,6 @@
-# =============================================
+
 # Dynamic Pricing Engine using Random Forest
-# =============================================
+
 
 import pandas as pd
 import numpy as np
@@ -14,11 +14,11 @@ from sklearn.metrics import r2_score
 
 import matplotlib.pyplot as plt
 
-# ----------------------------------------------------
-# STEP 1 : LOAD DATASET
-# ----------------------------------------------------
 
-# Replace with your dataset path
+# At first we load dataset
+
+
+
 
 data = pd.read_csv("coffee_dynamic_pricing_dataset_720_rows.csv")
 
@@ -28,9 +28,9 @@ print(data.head())
 print("\nDataset Shape")
 print(data.shape)
 
-# ----------------------------------------------------
-# STEP 2 : ENCODE CATEGORICAL COLUMNS
-# ----------------------------------------------------
+
+# Then we Encode categorical columns
+
 
 encoder = LabelEncoder()
 
@@ -39,17 +39,17 @@ categorical_columns = data.select_dtypes(include=['object']).columns
 for column in categorical_columns:
     data[column] = encoder.fit_transform(data[column])
 
-# ----------------------------------------------------
-# STEP 3 : SELECT FEATURES
-# ----------------------------------------------------
+
+# Then we Select Features
+
 
 X = data.drop("RecommendedPrice", axis=1)
 
 y = data["RecommendedPrice"]
 
-# ----------------------------------------------------
-# STEP 4 : TRAIN TEST SPLIT
-# ----------------------------------------------------
+
+# TRAIN TEST SPLIT
+
 
 X_train, X_test, y_train, y_test = train_test_split(
     X,
@@ -58,9 +58,8 @@ X_train, X_test, y_train, y_test = train_test_split(
     random_state=42
 )
 
-# ----------------------------------------------------
-# STEP 5 : BUILD RANDOM FOREST MODEL
-# ----------------------------------------------------
+
+# We build random Forest Model
 
 model = RandomForestRegressor(
 
@@ -73,15 +72,14 @@ model = RandomForestRegressor(
 
 model.fit(X_train, y_train)
 
-# ----------------------------------------------------
-# STEP 6 : PREDICTION
-# ----------------------------------------------------
+
+# PREDICTION
+
 
 predictions = model.predict(X_test)
 
-# ----------------------------------------------------
-# STEP 7 : EVALUATION
-# ----------------------------------------------------
+
+# EVALUATION
 
 mae = mean_absolute_error(y_test, predictions)
 
@@ -101,9 +99,9 @@ print("RMSE :", rmse)
 
 print("R2 Score :", r2)
 
-# ----------------------------------------------------
-# STEP 8 : FEATURE IMPORTANCE
-# ----------------------------------------------------
+
+# FEATURE IMPORTANCE
+
 
 importance = model.feature_importances_
 
@@ -129,9 +127,9 @@ print("\nFeature Importance")
 
 print(importance_df)
 
-# ----------------------------------------------------
-# STEP 9 : VISUALIZATION
-# ----------------------------------------------------
+
+# VISUALIZATION
+
 
 plt.figure(figsize=(8,5))
 
@@ -145,9 +143,9 @@ plt.tight_layout()
 
 plt.show()
 
-# ----------------------------------------------------
-# STEP 10 : USER INPUT
-# ----------------------------------------------------
+
+# Take input from User
+
 
 print("\nPredict Coffee Price")
 
